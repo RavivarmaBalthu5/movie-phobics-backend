@@ -25,11 +25,9 @@
     "node": "22.x"
   },
   "overrides": {
-    "netlify-cli": {
-      "@vercel/nft": "1.11.18",
-      "minimatch": "11.0.10",
-      "tar": "8.1.0"
-    }
+    "@vercel/nft": "1.11.18",
+    "minimatch": "11.0.10",
+    "tar": "8.1.0"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2"
