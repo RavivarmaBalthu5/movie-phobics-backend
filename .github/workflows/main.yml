@@ -18,9 +18,13 @@ on:
   release:
     types: [published]
 
+permissions: {}
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       build-path: ./build
     steps:
@@ -56,6 +60,8 @@ jobs:
     needs: build
     if: startsWith(github.ref, 'refs/heads/feature-') || github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && github.event.inputs.release_version)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     concurrency:
       group: dev-deployment
       cancel-in-progress: true
@@ -96,6 +102,8 @@ jobs:
     needs: deploy_dev
     if: github.ref == 'refs/heads/main' && success() && github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     concurrency:
       group: create-release-deployment
       cancel-in-progress: true
@@ -157,6 +165,8 @@ jobs:
     needs: create_release_version
     if: github.ref == 'refs/heads/main' && success() || (github.event_name == 'workflow_dispatch' && github.event.inputs.release_version)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     concurrency:
       group: prod-deployment
       cancel-in-progress: true
